@@ -2,8 +2,8 @@ import React, { useRef, useEffect } from 'react';
 
 interface TvCurvedMediaProps {
   id?: string;
-  type: 'image' | 'video';
-  src: string;
+  type: 'image' | 'video' | 'placeholder';
+  src?: string;
   alt?: string;
   bg?: string;
   width?: number;
@@ -11,6 +11,8 @@ interface TvCurvedMediaProps {
   loading?: 'eager' | 'lazy';
   fetchPriority?: 'high' | 'low' | 'auto';
   tags?: string[];
+  placeholderLabel?: string;
+  fit?: 'cover' | 'contain';
 }
 
 /**
@@ -21,7 +23,7 @@ interface TvCurvedMediaProps {
 export const TvCurvedMedia: React.FC<TvCurvedMediaProps> = React.memo(({
   id,
   type,
-  src,
+  src = '',
   alt = '',
   bg = 'bg-black/[0.03]',
   width,
@@ -29,6 +31,8 @@ export const TvCurvedMedia: React.FC<TvCurvedMediaProps> = React.memo(({
   loading = 'lazy',
   fetchPriority = 'auto',
   tags,
+  placeholderLabel,
+  fit = 'cover',
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -76,7 +80,18 @@ export const TvCurvedMedia: React.FC<TvCurvedMediaProps> = React.memo(({
       ref={containerRef}
       className={`relative w-full aspect-[16/10] md:aspect-[16/10] lg:aspect-auto lg:h-[480px] xl:h-[530px] 2xl:h-[570px] rounded-[10px] overflow-hidden border border-black/10 shadow-[0_8px_24px_rgba(0,0,0,0.05)] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.1)] group-hover:border-black/20 transition-[box-shadow,border-color] duration-300 flex items-center justify-center cursor-pointer ${bg}`}
     >
-      {type === 'image' ? (
+      {type === 'placeholder' ? (
+        <div className="w-full h-full flex flex-col items-center justify-center p-6 sm:p-10 bg-[#ECECEE] select-none">
+          <div className="w-full h-full rounded-[8px] border border-dashed border-black/20 bg-white/50 flex flex-col items-center justify-center gap-2 px-6 text-center group-hover:scale-[1.015] transition-transform duration-500 ease-out">
+            <span className="font-caps text-[10px] sm:text-[11px] tracking-[0.14em] text-[#86868B] font-bold">
+              IMAGE PLACEHOLDER
+            </span>
+            <span className="font-sans text-[13px] sm:text-[14.5px] font-medium text-[#3A3A3C]">
+              {placeholderLabel || alt || 'Preview image coming soon'}
+            </span>
+          </div>
+        </div>
+      ) : type === 'image' ? (
         <img
           src={src}
           alt={alt}
@@ -86,7 +101,11 @@ export const TvCurvedMedia: React.FC<TvCurvedMediaProps> = React.memo(({
           fetchPriority={fetchPriority}
           decoding="async"
           draggable={false}
-          className="w-full h-full object-cover block group-hover:scale-[1.025] transition-transform duration-500 ease-out select-none"
+          className={
+            fit === 'contain'
+              ? 'h-[76%] sm:h-[78%] w-auto max-w-[82%] object-contain block group-hover:scale-[1.03] transition-transform duration-500 ease-out select-none'
+              : 'w-full h-full object-cover block group-hover:scale-[1.025] transition-transform duration-500 ease-out select-none'
+          }
         />
       ) : (
         <video

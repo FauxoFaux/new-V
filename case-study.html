@@ -95,17 +95,34 @@
         }
 
         .image-placeholder-card {
-            background-color: #FFFFFF;
-            border: 1px solid rgba(0, 0, 0, 0.06);
+            background-color: #ECECEE;
+            border: 1px solid rgba(0, 0, 0, 0.08);
             border-radius: 16px;
-            padding: 48px 24px;
+            padding: 20px;
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            color: #1D1D1F;
+            color: #3A3A3C;
             font-size: 14px;
             font-weight: 500;
             font-family: 'Inter', sans-serif;
             margin-top: 24px;
             margin-bottom: 24px;
+        }
+        .image-placeholder-card-inner {
+            width: 100%;
+            min-height: 240px;
+            border: 1px dashed rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.52);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 32px 24px;
         }
 
         /* Apple-Style Password Input & Error States */
@@ -2215,6 +2232,144 @@
                         codefined: "Component standards alignment with Qube’s wider design guidelines, and engineering feasibility during implementation."
                     }
                 }
+            },
+            soal: {
+                title: 'SOAL',
+                headline: 'A wearable navigation concept that gives blind and low-vision people full awareness without giving up discretion.',
+                projectType: 'Wearable UX & 3D Concept',
+                role: 'UX Designer · 3D Modeler · Accessibility Consultant',
+                duration: 'Sep 2023 – Dec 2023',
+                team: 'Team of four, UMBC HCC course project',
+                responsibilities: 'UX Design · 3D Modeling · Accessibility',
+                shipped: 'Course Concept & 3D Prototype',
+                cardType: 'image',
+                cardSrc: '/SOAL/S_nobutton.avif',
+                cardBg: 'bg-black',
+                cardFit: 'contain',
+                cardSubtitle: 'A wearable navigation concept that gives blind and low-vision people full awareness without giving up discretion.',
+                prev: 'justickets',
+                next: 'youtopia',
+                heroHTML: `
+                    <div id="cs-hero-image" class="w-full rounded-[10px] overflow-hidden mb-8 aspect-[16/9] min-h-[280px] sm:min-h-[360px] border border-black/10">
+                        <img src="/SOAL/S_Hero.webp" alt="Low-vision perspective showing blurred outdoor scene" class="w-full h-full object-cover block select-none" loading="eager" fetchpriority="high" decoding="async" />
+                    </div>
+                    <p class="w-full text-[15.5px] sm:text-[17px] leading-[1.6] text-[#333336] font-normal mb-[120px]">
+                        Blind and low-vision people often have to choose between full assistance and discretion. SOAL is a concept for not choosing: a matchbox-sized chest pin that sees and thinks, and a thin belt that tells you where to go through vibration. I designed the form factor and controls and modeled it in 3D, as part of a team of four who also co-authored a research paper on it.
+                    </p>
+                `,
+                content: {
+                    ndaNoticeLabel: "CONCEPT NOTE:",
+                    ndaNotice: "SOAL is a course concept and 3D prototype. It hasn’t been built or tested with blind or low-vision users.",
+                    contextTitle: "Aids that make you choose",
+                    context: "Navigation tools for blind and low-vision (BLV) people are fragmented, and many of them are conspicuous. Be My Eyes relies on volunteers, so it isn’t real-time or independent. Other tools detect specific objects but don’t give a full picture of a space. NavBelt needed heavy computation and training, and it couldn’t detect steps or overhanging objects.\n\nThat leaves people trading comprehensive help against social comfort, with dangerous gaps in between.\n\nThe question I kept coming back to: how might we create seamless, real-time navigation help that protects dignity and independence?",
+                    contextHTML: `
+                        <div class="w-full rounded-[16px] overflow-hidden border border-black/[0.06] bg-white">
+                            <img src="/SOAL/S_demo.avif" alt="Side-by-side demonstration of indoor obstacle avoidance challenges" class="w-full h-auto block select-none" loading="lazy" decoding="async" />
+                        </div>
+                    `,
+                    problem: null,
+                    research: null,
+                    strategyTitle: "What I designed toward",
+                    strategy: [
+                        {
+                            title: "Real-time awareness of the surroundings, not a delayed or partial picture.",
+                            description: "",
+                            normalWeight: true
+                        },
+                        {
+                            title: "Privacy that doesn’t depend on trusting a stored account.",
+                            description: "",
+                            normalWeight: true
+                        },
+                        {
+                            title: "Comfort and discretion over advanced features.",
+                            description: "",
+                            normalWeight: true
+                        },
+                        {
+                            title: "Audio and touch together, so neither channel has to do everything.",
+                            description: "",
+                            normalWeight: true
+                        }
+                    ],
+                    decisionsTitle: "Four decisions that shaped SOAL",
+                    decisions: [
+                        {
+                            num: "DECISION 01",
+                            title: "One device, or computing and feedback in separate places?",
+                            body: "A single device that does everything is heavy, warm, and hard to ignore. I split it in two: a matchbox-sized pin on the chest holds the camera and processing, and a thin belt at the waist delivers vibration for directions. The pin took its proportions from the AI Pin, so it reads as an ordinary gadget, not a medical device. Putting vibration at the waist also keeps it away from the chest, and people tend to link a body side with a direction.",
+                            impact: "Impact: A small, discreet device that keeps its full feature set.",
+                            decisionHTML: `
+                                <div class="w-full rounded-[16px] bg-black border border-white/[0.14] p-6 sm:p-10 md:p-12 flex justify-center items-center my-6">
+                                    <img src="/SOAL/S_device.png" alt="SOAL chest pin front and exploded magnetic base 3D views" class="w-full max-h-[340px] sm:max-h-[420px] object-contain select-none" loading="lazy" decoding="async" />
+                                </div>
+                            `
+                        },
+                        {
+                            num: "DECISION 02",
+                            title: "Physical buttons, or voice and touch?",
+                            body: "Design reviews showed that small physical buttons can be a barrier for BLV users. I removed the unnecessary ones and added a large voice activation surface and a tactile touchpad with simple tap gestures. Saying “Hey SOAL” works like the voice assistants people already know.",
+                            impact: "Impact: Hands-free control with far less hunting for buttons.",
+                            decisionHTML: `
+                                <div class="w-full rounded-[16px] bg-black border border-white/[0.14] p-6 sm:p-10 my-6">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10 justify-items-center items-center">
+                                        <div class="flex flex-col items-center text-center space-y-3 w-full">
+                                            <img src="/SOAL/S_button.avif" alt="Early SOAL concept with physical Voice and Scan buttons" class="max-h-[260px] sm:max-h-[300px] w-auto object-contain select-none" loading="lazy" decoding="async" />
+                                            <span class="text-[11.5px] sm:text-[12px] text-[#A1A1A6] font-sans font-medium leading-tight">Early Concept · Physical Buttons</span>
+                                        </div>
+                                        <div class="flex flex-col items-center text-center space-y-3 w-full">
+                                            <img src="/SOAL/S_nobutton.avif" alt="Redesigned SOAL pin with tactile touchpad and voice activation" class="max-h-[260px] sm:max-h-[300px] w-auto object-contain select-none" loading="lazy" decoding="async" />
+                                            <span class="text-[11.5px] sm:text-[12px] text-[#A1A1A6] font-sans font-medium leading-tight">Final Form · Tactile Touchpad &amp; Voice</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `
+                        },
+                        {
+                            num: "DECISION 03",
+                            title: "Speak, vibrate, or both?",
+                            body: "Audio alone is disruptive in quiet or social settings, and vibration alone can’t describe an object. So each channel does what it’s good at: the belt gives direction, and audio describes objects and obstacles, optionally through earbuds.",
+                            impact: "Impact: Direction without constant talking, and detail when you need it.",
+                            decisionHTML: `
+                                <div class="w-full py-4 sm:py-6 flex justify-center items-center">
+                                    <img src="/SOAL/S_Beltand%20Device.avif" alt="Annotated SOAL device and belt anatomy diagram" class="w-full max-h-[400px] sm:max-h-[480px] md:max-h-[540px] object-contain mix-blend-multiply select-none" loading="lazy" decoding="async" />
+                                </div>
+                            `
+                        },
+                        {
+                            num: "DECISION 04",
+                            title: "What should the device remember?",
+                            body: "Navigation tools can feel like surveillance. SOAL doesn’t store personal information and responds only to personalized voice commands.",
+                            impact: "Impact: Privacy treated as a starting point, not a setting."
+                        }
+                    ],
+                    systemTitle: "From sketches to a 3D model",
+                    system: "I started with low-fidelity sketches to explore shape, layout, and where the parts would sit on the body. After design reviews I moved to a high-fidelity 3D model with a magnetic base for flexible placement, a modular build, a belt slot and eject mechanism, a touchpad, and a universal charging port. Inside are AI cameras for object detection, safety sensors, GPS, and an e-SIM.\n\nThe design draws on human-centered computing principles (autonomy, personalization, social context, the human/technology interface, and user-centered design) and on WCAG guidelines.\n\nA 12-panel storyboard shows the system in a real street crossing: the belt shifts vibration left, right, or center to steer the wearer, and stops when a dog is sleeping in the path.",
+                    systemHTML: `
+                        <div class="w-full rounded-[16px] overflow-hidden border border-black/[0.06] bg-white">
+                            <img src="/SOAL/S_Sketches.avif" alt="Low-fidelity notebook sketches exploring SOAL form factor and interactions" class="w-full h-auto block select-none" loading="lazy" decoding="async" />
+                        </div>
+                    `,
+                    outcome: {
+                        title: "Results",
+                        subtext: "Course Concept & 3D Prototype",
+                        points: [
+                            "A complete concept and 3D-modeled prototype: a chest pin and a vibration belt, shown from several views.",
+                            "A co-authored research paper with a team of four, written for UMBC’s HCC741 course.",
+                            "A 12-panel storyboard showing how the system works in a real situation.",
+                            "Limitations we named ourselves: risk of the camera being covered, audio in quiet spaces, privacy when details are spoken without headphones, no support yet for deaf-blind users, cost, and camera resolution."
+                        ],
+                        footnote: "A course concept, not a launched product, and not yet tested with BLV users."
+                    },
+                    reflectionTitle: "What I took from it",
+                    reflection: "If I did it again, I’d start with direct testing with BLV users, before analyzing existing solutions. Real people reveal things research can’t predict.\n\nThe hardest part was the tension between more features and invisible help. The breakthrough was seeing that splitting the system wasn’t only a technical fix. It was a comfort fix.",
+                    ownership: {
+                        title: "What I owned",
+                        led: "The user experience and interaction design, the 3D modeling of the device and belt, and the accessibility considerations.",
+                        codefinedLabel: "WITH THE TEAM",
+                        codefined: "The research and the paper, with Aisvarya Sundaram, Faizan Shaikh, and Rowena Pinto."
+                    }
+                }
             }
         };
 
@@ -2259,69 +2414,83 @@
                 </section>
             `);
 
-            // 2. PROBLEM DEFINITION (Top-down stacked layout)
-            let problemTitle = (data.problem && data.problem.title) || 'PROBLEM DEFINITION';
-            let problemPointsHTML = data.problem.points.map((pt, idx) => `
-                <div class="py-3.5 first:pt-0 last:pb-0 text-[14.5px] sm:text-[15.5px] leading-[1.58] text-[#1D1D1F] flex items-baseline gap-4 sm:gap-5 font-normal">
-                    <span class="font-sans text-[12px] font-medium text-[#86868B] shrink-0 min-w-[22px] tabular-nums">0${idx + 1}</span>
-                    <span class="break-words flex-1">${pt}</span>
+            const renderPlaceholderBox = (label) => `
+                <div class="image-placeholder-card cs-hover-card">
+                    <div class="image-placeholder-card-inner">
+                        <span class="font-caps text-[10px] sm:text-[11px] tracking-[0.14em] text-[#86868B] font-bold">IMAGE PLACEHOLDER</span>
+                        <span class="font-sans text-[13.5px] sm:text-[14.5px] font-medium text-[#3A3A3C]">${label}</span>
+                    </div>
                 </div>
-            `).join('');
+            `;
 
-            let problemCard = data.problem.problemHTML ? data.problem.problemHTML : (data.problem.placeholder ? `<div class="image-placeholder-card">${data.problem.placeholder}</div>` : '');
+            // 2. PROBLEM DEFINITION (Top-down stacked layout)
+            if (data.problem) {
+                let problemTitle = (data.problem && data.problem.title) || 'PROBLEM DEFINITION';
+                let problemPointsHTML = data.problem.points.map((pt, idx) => `
+                    <div class="py-3.5 first:pt-0 last:pb-0 text-[14.5px] sm:text-[15.5px] leading-[1.58] text-[#1D1D1F] flex items-baseline gap-4 sm:gap-5 font-normal">
+                        <span class="font-sans text-[12px] font-medium text-[#86868B] shrink-0 min-w-[22px] tabular-nums">0${idx + 1}</span>
+                        <span class="break-words flex-1">${pt}</span>
+                    </div>
+                `).join('');
 
-            sections.push(`
-                <section id="sec-problem" class="space-y-6 cs-reveal scroll-mt-12">
-                    <div class="space-y-2">
-                        <div class="font-sans text-[12px] sm:text-[13px] font-medium tracking-[0.04em] text-[#86868B]">${problemTitle}</div>
-                        <h2 class="font-sans-display text-[24px] sm:text-[28px] md:text-[32px] font-semibold text-[#000000] tracking-[-0.03em] leading-[1.18]">
-                            ${data.problem.headline}
-                        </h2>
-                    </div>
-                    <div class="w-full divide-y divide-black/[0.06]">
-                        ${problemPointsHTML}
-                    </div>
-                    ${problemCard ? `<div class="w-full">${problemCard}</div>` : ''}
-                </section>
-            `);
+                let problemCard = data.problem.problemHTML ? data.problem.problemHTML : (data.problem.placeholder ? renderPlaceholderBox(data.problem.placeholder) : '');
+
+                sections.push(`
+                    <section id="sec-problem" class="space-y-6 cs-reveal scroll-mt-12">
+                        <div class="space-y-2">
+                            <div class="font-sans text-[12px] sm:text-[13px] font-medium tracking-[0.04em] text-[#86868B]">${problemTitle}</div>
+                            <h2 class="font-sans-display text-[24px] sm:text-[28px] md:text-[32px] font-semibold text-[#000000] tracking-[-0.03em] leading-[1.18]">
+                                ${data.problem.headline}
+                            </h2>
+                        </div>
+                        <div class="w-full divide-y divide-black/[0.06]">
+                            ${problemPointsHTML}
+                        </div>
+                        ${problemCard ? `<div class="w-full">${problemCard}</div>` : ''}
+                    </section>
+                `);
+            }
 
             // 3. RESEARCH & DISCOVERY
-            let researchTitle = data.research.title || 'RESEARCH & DISCOVERY';
-            let insightsHTML = (data.research.insights && data.research.insights.length > 0) ? `
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 pt-2">
-                    ${data.research.insights.map((item, idx) => `
-                        <div class="rounded-[14px] border border-black/[0.06] bg-white p-5 sm:p-6 flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.02)] cs-reveal">
-                            <div>
-                                <div class="flex items-center gap-2 mb-3.5">
-                                    <span class="w-1.5 h-1.5 rounded-full ${dotBgClass} shrink-0"></span>
-                                    <span class="font-sans text-[11.5px] font-medium ${numColorClass} tabular-nums">0${idx + 1}</span>
+            if (data.research) {
+                let researchTitle = data.research.title || 'RESEARCH & DISCOVERY';
+                let insightsHTML = (data.research.insights && data.research.insights.length > 0) ? `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 pt-2">
+                        ${data.research.insights.map((item, idx) => `
+                            <div class="rounded-[14px] border border-black/[0.06] bg-white p-5 sm:p-6 flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.02)] cs-reveal">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-3.5">
+                                        <span class="w-1.5 h-1.5 rounded-full ${dotBgClass} shrink-0"></span>
+                                        <span class="font-sans text-[11.5px] font-medium ${numColorClass} tabular-nums">0${idx + 1}</span>
+                                    </div>
+                                    <h3 class="font-sans-display font-semibold text-[#000000] text-[17px] sm:text-[18.5px] tracking-[-0.02em] leading-[1.28] mb-2">${item.title}</h3>
+                                    <p class="text-[13.5px] sm:text-[14px] leading-[1.6] text-[#555558] font-normal">${item.description}</p>
                                 </div>
-                                <h3 class="font-sans-display font-semibold text-[#000000] text-[17px] sm:text-[18.5px] tracking-[-0.02em] leading-[1.28] mb-2">${item.title}</h3>
-                                <p class="text-[13.5px] sm:text-[14px] leading-[1.6] text-[#555558] font-normal">${item.description}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : '';
+
+                let researchCard = data.research.researchHTML ? data.research.researchHTML : (data.research.placeholder ? renderPlaceholderBox(data.research.placeholder) : '');
+
+                sections.push(`
+                    <section id="sec-research" class="space-y-8 cs-reveal scroll-mt-12">
+                        <div class="space-y-3 sm:space-y-3.5">
+                            <h2 class="font-sans-display text-[26px] sm:text-[30px] md:text-[34px] font-semibold text-[#000000] tracking-[-0.03em] leading-[1.15]">${researchTitle}</h2>
+                            <div class="space-y-2.5">
+                                ${formatParagraphs(data.research.intro)}
                             </div>
                         </div>
-                    `).join('')}
-                </div>
-            ` : '';
-
-            let researchCard = data.research.researchHTML ? data.research.researchHTML : (data.research.placeholder ? `<div class="image-placeholder-card cs-hover-card">${data.research.placeholder}</div>` : '');
-
-            sections.push(`
-                <section id="sec-research" class="space-y-8 cs-reveal scroll-mt-12">
-                    <div class="space-y-3 sm:space-y-3.5">
-                        <h2 class="font-sans-display text-[26px] sm:text-[30px] md:text-[34px] font-semibold text-[#000000] tracking-[-0.03em] leading-[1.15]">${researchTitle}</h2>
-                        <div class="space-y-2.5">
-                            ${formatParagraphs(data.research.intro)}
-                        </div>
-                    </div>
-                    ${insightsHTML}
-                    ${researchCard ? `<div class="w-full">${researchCard}</div>` : ''}
-                </section>
-            `);
+                        ${insightsHTML}
+                        ${researchCard ? `<div class="w-full">${researchCard}</div>` : ''}
+                    </section>
+                `);
+            }
 
             // 4. DESIGN STRATEGY
             if (data.strategy && data.strategy.length > 0) {
                 const hasStrategyIcons = data.strategy.some(item => !!item.iconHTML);
+                const strategyGridCols = data.strategy.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3';
                 let strategyHTML = data.strategy.map((item, idx) => item.iconHTML ? `
                     <div class="rounded-[18px] border border-black/[0.08] bg-white p-6 sm:p-7 flex flex-col justify-between cs-reveal">
                         <div>
@@ -2334,20 +2503,16 @@
                             <h3 class="font-sans-display text-[18px] sm:text-[20px] font-semibold text-[#000000] tracking-[-0.02em] leading-[1.25]">
                                 ${item.title}
                             </h3>
-                            <p class="text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#555558] mt-2.5 font-normal">
-                                ${item.description}
-                            </p>
+                            ${item.description ? `<p class="text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#555558] mt-2.5 font-normal">${item.description}</p>` : ''}
                         </div>
                     </div>
                 ` : `
                     <div class="border-t border-black/[0.06] pt-5 flex flex-col justify-start cs-reveal">
                         <span class="font-sans text-[12px] font-medium text-[#86868B] mb-2.5 tabular-nums">0${idx + 1}</span>
-                        <h3 class="font-sans-display text-[18px] sm:text-[20px] font-semibold text-[#000000] tracking-[-0.02em] leading-[1.25]">
+                        <h3 class="${item.normalWeight ? 'font-sans text-[16.5px] sm:text-[18px] font-normal text-[#1D1D1F] tracking-[-0.01em] leading-[1.45]' : 'font-sans-display text-[18px] sm:text-[20px] font-semibold text-[#000000] tracking-[-0.02em] leading-[1.25]'}">
                             ${item.title}
                         </h3>
-                        <p class="text-[13.5px] sm:text-[14.5px] leading-[1.65] text-[#555558] mt-2 font-normal">
-                            ${item.description}
-                        </p>
+                        ${item.description ? `<p class="text-[13.5px] sm:text-[14.5px] leading-[1.65] text-[#555558] mt-2 font-normal">${item.description}</p>` : ''}
                     </div>
                 `).join('');
 
@@ -2357,7 +2522,7 @@
                         <h2 class="font-sans-display text-[26px] sm:text-[30px] md:text-[34px] font-semibold leading-[1.15] text-[#000000] tracking-[-0.03em]">
                             ${strategyTitle}
                         </h2>
-                        <div class="grid grid-cols-1 md:grid-cols-3 ${hasStrategyIcons ? 'gap-5 sm:gap-6' : 'gap-6 sm:gap-8 lg:gap-10'} w-full">
+                        <div class="grid grid-cols-1 ${strategyGridCols} ${hasStrategyIcons ? 'gap-5 sm:gap-6' : 'gap-6 sm:gap-8 lg:gap-10'} w-full">
                             ${strategyHTML}
                         </div>
                     </section>
@@ -2449,7 +2614,7 @@
                     <div class="w-full ${decisionMediaClass}" ${decisionMediaStyle}>
                         <img src="${dec.image}" alt="${dec.title}" class="w-auto max-h-[400px] sm:max-h-[480px] md:max-h-[540px] object-contain rounded-[10px]" loading="lazy" decoding="async" />
                     </div>
-                ` : (dec.placeholder ? `<div class="image-placeholder-card cs-hover-card">${dec.placeholder}</div>` : ''));
+                ` : (dec.placeholder ? renderPlaceholderBox(dec.placeholder) : ''));
 
                 return `
                     <div class="py-6 sm:py-8 ${isLast ? 'pb-0' : ''} space-y-6 w-full cs-reveal">
@@ -2478,7 +2643,7 @@
                 `;
             }).join('');
 
-            let decisionsCard = data.decisionsHTML ? data.decisionsHTML : (data.decisionsPlaceholder ? `<div class="image-placeholder-card cs-hover-card">${data.decisionsPlaceholder}</div>` : '');
+            let decisionsCard = data.decisionsHTML ? data.decisionsHTML : (data.decisionsPlaceholder ? renderPlaceholderBox(data.decisionsPlaceholder) : '');
             let decisionsTitle = data.decisionsTitle || 'KEY DESIGN DECISIONS';
 
             sections.push(`
@@ -2493,7 +2658,7 @@
 
             // 6. SYSTEM & EXECUTION (Vertically stacked heading & text)
             let systemTitle = data.systemTitle || 'SYSTEM & EXECUTION';
-            let sysCard = data.systemHTML ? data.systemHTML : (data.systemPlaceholder ? `<div class="image-placeholder-card cs-hover-card">${data.systemPlaceholder}</div>` : '');
+            let sysCard = data.systemHTML ? data.systemHTML : (data.systemPlaceholder ? renderPlaceholderBox(data.systemPlaceholder) : '');
             sections.push(`
                 <section id="sec-system" class="space-y-8 cs-reveal scroll-mt-12">
                     <div class="space-y-3 sm:space-y-3.5">
@@ -2509,7 +2674,7 @@
             // 7. VALIDATION (Vertically stacked heading & text)
             if (data.validation) {
                 let validationTitle = data.validationTitle || 'VALIDATION';
-                let valCard = data.validationHTML ? data.validationHTML : (data.validationPlaceholder ? `<div class="image-placeholder-card cs-hover-card">${data.validationPlaceholder}</div>` : '');
+                let valCard = data.validationHTML ? data.validationHTML : (data.validationPlaceholder ? renderPlaceholderBox(data.validationPlaceholder) : '');
                 sections.push(`
                     <section id="sec-validation" class="space-y-8 cs-reveal scroll-mt-12">
                         <div class="space-y-3 sm:space-y-3.5">
@@ -2565,7 +2730,7 @@
 
             let outcomeContentHTML = '';
 
-            if (projectId === 'youtopia') {
+            if (projectId === 'youtopia' || projectId === 'soal') {
                 outcomeContentHTML = `
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
                         ${data.outcome.points.map((pt, idx) => renderNoteTile(`0${idx + 1}`, pt)).join('')}
@@ -2655,7 +2820,7 @@
                             </div>
                             ` : ''}
                             <div class="py-4 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-                                <span class="sm:col-span-3 font-sans text-[12px] tracking-[0.03em] text-[#86868B] font-medium">I CO-DEFINED</span>
+                                <span class="sm:col-span-3 font-sans text-[12px] tracking-[0.03em] text-[#86868B] font-medium">${data.ownership.codefinedLabel || 'I CO-DEFINED'}</span>
                                 <p class="sm:col-span-9 text-[14.5px] sm:text-[15px] leading-[1.65] text-[#1D1D1F] font-normal">${data.ownership.codefined}</p>
                             </div>
                         </div>
@@ -2889,13 +3054,20 @@
                 });
             }
 
-            // Render NDA Notice above the 1st image if present
+            // Point Back links to Things I built when viewing SOAL
+            const backHref = projectId === 'soal' ? '/#things-i-built' : '/#work';
+            document.querySelectorAll('a[aria-label="Back"]').forEach(el => {
+                el.setAttribute('href', backHref);
+            });
+
+            // Render NDA / Concept Notice above the 1st image if present
             const ndaElem = document.getElementById('cs-nda-notice');
             if (ndaElem) {
                 if (project.content && project.content.ndaNotice) {
+                    const noticeLabel = project.content.ndaNoticeLabel || 'NDA NOTE:';
                     ndaElem.innerHTML = `
                         <div class="p-4 sm:p-5 rounded-[10px] border border-black/[0.06] bg-white text-[13.5px] md:text-[14px] text-[#333336] w-full font-sans leading-relaxed shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-                            <span class="font-caps font-semibold text-[#86868B] tracking-[0.1em] text-[11px] sm:text-[11.5px] mr-2">NDA NOTE:</span>${project.content.ndaNotice}
+                            <span class="font-caps font-semibold text-[#86868B] tracking-[0.1em] text-[11px] sm:text-[11.5px] mr-2">${noticeLabel}</span>${project.content.ndaNotice}
                         </div>
                     `;
                     ndaElem.classList.remove('hidden');
@@ -2925,7 +3097,7 @@
 
             const moreStudiesNav = document.getElementById('cs-more-studies');
             if (moreStudiesNav) {
-                const orderedIds = ['youtopia', 'justickets', 'revlr', 'myblockcounts'].filter(id => id !== projectId && PROJECTS[id]);
+                const orderedIds = ['youtopia', 'justickets', 'revlr', 'myblockcounts'].filter(id => id !== projectId && PROJECTS[id]).slice(0, 3);
                 const cardMeta = {
                     youtopia: {
                         displayTitle: 'Youtopia',
@@ -2942,15 +3114,21 @@
                     myblockcounts: {
                         displayTitle: 'My Block Counts',
                         bg: 'bg-[#1bab51]'
+                    },
+                    soal: {
+                        displayTitle: 'SOAL',
+                        bg: 'bg-black'
                     }
                 };
 
                 const renderWorkStyleCard = (id) => {
                     const target = PROJECTS[id];
                     const meta = cardMeta[id] || { displayTitle: target.title, bg: 'bg-black/[0.03]' };
-                    const mediaHTML = target.cardType === 'video'
+                    const mediaHTML = target.cardType === 'placeholder'
+                        ? `<div class="w-full h-full p-5 sm:p-6 flex items-center justify-center bg-[#ECECEE]"><div class="w-full h-full rounded-[8px] border border-dashed border-black/20 bg-white/50 flex flex-col items-center justify-center gap-1.5 px-4 text-center"><span class="font-caps text-[10px] tracking-[0.14em] text-[#86868B] font-bold">IMAGE PLACEHOLDER</span><span class="font-sans text-[13px] font-medium text-[#3A3A3C]">${target.cardSrc}</span></div></div>`
+                        : target.cardType === 'video'
                         ? `<video data-src="${target.cardSrc}" ${target.cardPoster ? `poster="${target.cardPoster}"` : ''} preload="none" loop muted playsinline class="cs-lazy-video h-full w-auto max-w-full object-contain block group-hover:scale-[1.02] transition-transform duration-500 ease-out select-none"></video>`
-                        : `<img src="${target.cardSrc}" alt="${meta.displayTitle} Work Preview" class="w-full h-full object-cover block group-hover:scale-[1.025] transition-transform duration-500 ease-out select-none" loading="lazy" decoding="async" />`;
+                        : `<img src="${target.cardSrc}" alt="${meta.displayTitle} Work Preview" class="${target.cardFit === 'contain' ? 'h-[76%] sm:h-[78%] w-auto max-w-[82%] object-contain group-hover:scale-[1.03]' : 'w-full h-full object-cover group-hover:scale-[1.025]'} block transition-transform duration-500 ease-out select-none" loading="lazy" decoding="async" />`;
 
                     return `
                         <a href="/case-study.html?project=${id}" class="group block text-black w-full cursor-pointer transition-all">

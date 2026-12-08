@@ -23,6 +23,7 @@ const CASE_STUDY_PREFETCH_MEDIA: Record<string, string> = {
   justickets: '/JT/J_Hero.webp',
   revlr: '/REVLR/R_Hero.avif',
   myblockcounts: '/MBC/MB_Hero.webp',
+  soal: '/SOAL/S_Hero.webp',
 };
 
 let caseStudyHtmlPrefetched = false;
@@ -1119,6 +1120,52 @@ export default function App() {
                       </h3>
                       <p className="text-[13px] sm:text-[13.5px] text-[#6E6E73] leading-relaxed mt-0.5">
                         I kept getting tired of scrolling through my Netflix list trying to figure out what to watch. I wanted a simpler way to discover something good, so I built a social layer where friends can share what they think I’ll love and help me find something worth watching.
+                      </p>
+                    </div>
+                  </a>
+                </motion.div>
+              </ThreeDCarouselCard>
+            </div>
+
+            {/* BUILD 3: SOAL */}
+            <div className="w-full lg:max-w-none lg:w-[700px] xl:w-[760px] 2xl:w-[820px] lg:shrink-0 overflow-visible">
+              <ThreeDCarouselCard scrollContainerRef={horizontalScrollRef}>
+                <motion.div
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 32 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.01, margin: "120px" }}
+                  transition={{ duration: 0.65, delay: 0.14, ease: EASE_EDITORIAL }}
+                  className="w-full"
+                >
+                  <a
+                    href="/case-study.html?project=soal"
+                    onClick={(e) => handleCardClick(e, 'soal')}
+                    onMouseEnter={(e) => {
+                      prefetchCaseStudy('soal');
+                      handleCardMouseEnter(e, 'View Case Study');
+                    }}
+                    onFocus={() => prefetchCaseStudy('soal')}
+                    onTouchStart={() => prefetchCaseStudy('soal')}
+                    onMouseMove={(e) => handleCardMouseMove(e, 'View Case Study')}
+                    onMouseLeave={handleCardMouseLeave}
+                    className="group block text-black w-full cursor-pointer transition-all"
+                  >
+                    <TvCurvedMedia
+                      id="soal"
+                      type="image"
+                      src="/SOAL/S_nobutton.avif"
+                      fit="contain"
+                      alt="SOAL wearable chest pin 3D render"
+                      bg="bg-black"
+                      tags={['Wearable UX', '3D Modeling', 'Accessibility']}
+                    />
+                    <div className="pt-4 sm:pt-5 flex flex-col gap-1.5 cursor-pointer">
+                      <h3 className="font-sans text-[19px] sm:text-[20px] font-semibold text-[#1D1D1F] tracking-tight group-hover:text-black transition-colors flex items-center justify-between">
+                        <span>SOAL (Smart Orientation and Assistance Locator)</span>
+                        <ArrowUpRight className="w-4 h-4 text-[#86868B] group-hover:text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all opacity-0 group-hover:opacity-100" />
+                      </h3>
+                      <p className="text-[13px] sm:text-[13.5px] text-[#6E6E73] leading-relaxed mt-0.5">
+                        A wearable navigation concept that gives blind and low-vision people full awareness without giving up discretion.
                       </p>
                     </div>
                   </a>
